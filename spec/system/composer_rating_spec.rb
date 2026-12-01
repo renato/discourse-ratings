@@ -56,11 +56,21 @@ RSpec.describe "Composer rating" do
     topic_page.visit_topic(topic)
     topic_page.click_reply_button
 
+    initial_left = star(3).evaluate_script("this.getBoundingClientRect().left")
+    initial_width = find(rating).evaluate_script("this.getBoundingClientRect().width")
+
     star(3).click
+    expect(page).to have_css("#{rating} .clear-rating")
+    expect(star(3).evaluate_script("this.getBoundingClientRect().left")).to eq(initial_left)
+    expect(find(rating).evaluate_script("this.getBoundingClientRect().width")).to eq(initial_width)
+
     find("#{rating} .clear-rating").click
 
     expect(page).to have_no_css("#{rating} .star-rating input:checked", visible: :all)
     expect(page).to have_no_css("#{rating} .clear-rating")
+
+    expect(star(3).evaluate_script("this.getBoundingClientRect().left")).to eq(initial_left)
+    expect(find(rating).evaluate_script("this.getBoundingClientRect().width")).to eq(initial_width)
 
     composer.fill_content("Posting without a rating this time")
     composer.submit

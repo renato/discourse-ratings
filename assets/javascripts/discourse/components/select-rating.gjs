@@ -39,14 +39,13 @@ export default class SelectRating extends Component {
         @onChange={{this.triggerUpdateRating}}
       />
 
-      {{#if @rating.include}}
-        <DButton
-          @action={{this.clearRating}}
-          @icon="xmark"
-          @title="composer.clear_rating"
-          class="btn-transparent btn-small clear-rating"
-        />
-      {{/if}}
+      <DButton
+        class="btn-transparent btn-small clear-rating
+          {{unless @rating.include 'invisible'}}"
+        @action={{this.clearRating}}
+        @icon="xmark"
+        @title="composer.clear_rating"
+      />
     </div>
   </template>
 }
